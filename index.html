@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-Modul: 2-Dars Mentor Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { --pdp-cyan: #08E1F0; --pdp-dark: #083036; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--pdp-dark); color: white; overflow: hidden; }
+    .slide { display: none; height: 100vh; width: 100%; padding: 60px; flex-direction: column; justify-content: center; }
+    .slide.active { display: flex; animation: fadeIn 0.4s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .m-card { background: rgba(255, 255, 255, 0.05); border-left: 4px solid var(--pdp-cyan); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .time-badge { background: var(--pdp-cyan); color: var(--pdp-dark); padding: 2px 10px; border-radius: 20px; font-weight: bold; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="fixed top-8 left-8 z-50 flex items-center gap-3">
+    <img src="./logo.png" alt="" width="100">
+  </div>
+  
+  <div id="slides">
+    <!-- Slide 1: Strategy -->
+    <div class="slide active">
+      <h1 class="text-4xl font-extrabold mb-10 text-[#08E1F0]">DARS BOSHQARUVI ⏱️</h1>
+      <div class="grid grid-cols-2 gap-6">
+        <div class="m-card">
+          <div class="flex justify-between items-center mb-2">
+            <span class="font-bold">Theory: Flex Trio</span>
+            <span class="time-badge">25 min</span>
+          </div>
+          <p class="text-sm opacity-70">Grow, Shrink va Basis mantiqini matematik misollar bilan tushuntiring.</p>
+        </div>
+        <div class="m-card">
+          <div class="flex justify-between items-center mb-2">
+            <span class="font-bold">Playground Session</span>
+            <span class="time-badge">30 min</span>
+          </div>
+          <p class="text-sm opacity-70">Prezentatsiyadagi interaktiv maydon orqali o'quvchilarga turli ssenariylarni ko'rsating.</p>
+        </div>
+        <div class="m-card">
+          <div class="flex justify-between items-center mb-2">
+            <span class="font-bold">Classwork Lab</span>
+            <span class="time-badge">50 min</span>
+          </div>
+          <p class="text-sm opacity-70">Sidebar va Responsive layoutni o'quvchilar mustaqil yozishsin.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Slide 2: Playground Method -->
+    <div class="slide">
+      <h2 class="text-3xl font-bold mb-8 text-[#08E1F0]">INTERAKTIV MASHG'ULOT SIRLARI 💡</h2>
+      <div class="space-y-4">
+        <div class="m-card border-orange-500">
+          <h4 class="font-bold text-orange-400 mb-2">Playground-dan qanday foydalanish:</h4>
+          <p class="text-sm opacity-80">
+            1. O'quvchiga <b>Item 1</b> ni grow: 2, <b>Item 2</b> ni grow: 1 qilib ko'rsating. Nega birinchisi kattaroq bo'lganini so'rang.<br>
+            2. <code>basis</code> va <code>width</code> farqini ko'rsatish uchun <code>flex-direction: column</code> qilib tajriba o'tkazing.
+          </p>
+        </div>
+        <div class="m-card">
+          <h4 class="font-bold text-[#08E1F0]">Savol-javob uchun:</h4>
+          <p class="text-xs opacity-70 italic">"Agar hamma bolaga flex-grow: 1 bersak, nima sodir bo'ladi?"</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Slide 3: Common Issues -->
+    <div class="slide">
+      <h2 class="text-3xl font-bold mb-8 text-[#08E1F0]">DIQQAT QILINADIGAN NUQTALAR ⚠️</h2>
+      <div class="m-card">
+        <ul class="text-sm space-y-4">
+          <li>1. <b>align-content vs items:</b> Ko'pchilik "align-content" nima uchun ishlamayotganini tushunmaydi. Wrap-ni tekshirishni ayting.</li>
+          <li>2. <b>flex-shrink: 0:</b> Elementni asl hajmini saqlab qolish siri sifatida buni alohida urg'ulab o'ting.</li>
+          <li>3. <b>Order:</b> SEO va screen-readerlar haqida eslatib keting (vizual tartib mantiqiy tartib bilan mos kelmasligi xavfi).</li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Slide 4: Goal -->
+    <div class="slide items-center text-center">
+      <i data-lucide="award" class="w-24 h-24 text-[#08E1F0] mb-8 animate-pulse"></i>
+      <h2 class="text-5xl font-bold mb-6 italic text-[#08E1F0]">MAQSADGA ERISHDIK!</h2>
+      <p class="max-w-xl text-xl opacity-70">O'quvchilar dars oxirida Playground-da o'zi xohlagan layout-ni kod yozmasdan "yasab" bera olsa, demak natija bor!</p>
+    </div>
+  </div>
+  
+  <!-- Controls -->
+  <div class="fixed bottom-12 left-0 w-full flex justify-center items-center gap-10 z-50">
+    <button onclick="nav(-1)" class="p-4 rounded-full border border-[#08E1F0] text-[#08E1F0] hover:bg-[#08E1F0] hover:text-[#083036] transition-all"><i data-lucide="arrow-left"></i></button>
+    <button onclick="nav(1)" class="p-4 rounded-full border border-[#08E1F0] text-[#08E1F0] hover:bg-[#08E1F0] hover:text-[#083036] transition-all"><i data-lucide="arrow-right"></i></button>
+  </div>
+  
+  <script>
+    let cur = 0;
+    const slides = document.querySelectorAll('.slide');
+    function nav(n) {
+      slides[cur].classList.remove('active');
+      cur = (cur + n + slides.length) % slides.length;
+      slides[cur].classList.add('active');
+      lucide.createIcons();
+    }
+    window.onload = () => lucide.createIcons();
+    document.addEventListener('keydown', (e) => {
+      if (e.key === "ArrowRight") nav(1);
+      if (e.key === "ArrowLeft") nav(-1);
+    });
+  </script>
+</body>
+</html>
